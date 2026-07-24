@@ -1,30 +1,19 @@
-# Project Name
+# 项目名称
 
-## Purpose
+一句话说明这个项目解决什么问题。
 
-Describe the product, target users, and the single most important business outcome.
+## 项目简介
 
-## Current status
+补充说明：
 
-- Current milestone: M0
-- Project health: GREEN / YELLOW / RED
-- MVP progress: 0%
-- Current task: see `project/CURRENT.md`
+- 项目的主要用户是谁
+- 核心价值是什么
+- 当前处于什么阶段
 
-## Technology stack
 
-| Area | Choice |
-|---|---|
-| Frontend | |
-| Backend | |
-| Database | |
-| Storage | |
-| Deployment | |
 
-## Local development
-
-Document prerequisites, environment variables, start commands, test commands, and URLs.
-
-## Project governance
-
-Read `AGENTS.md`, `docs/`, and `project/` before making changes. Only `project/CURRENT.md` defines the active task.
+## 文档说明
+- `./AGENT.md`：ai规范和约束
+- `./CURRENT.md`：当前正在做什么
+- `./PROJECT.md`：项目阶段、任务池和长期计划
+- `./TECH.md`：技术架构、数据和部署设计

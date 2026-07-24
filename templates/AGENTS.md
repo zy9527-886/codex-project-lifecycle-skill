@@ -1,52 +1,93 @@
-# AGENTS.md
+# 开发规范
 
-## Project objective
+本文件定义 Codex 在本项目中的工作方式。除非用户明确要求，否则不得绕过这些规则。
 
-Deliver a runnable, testable, deployable, maintainable MVP. Do not produce pseudo-code or disconnected demo fragments as finished work.
+## 一、核心原则
 
-## Instruction priority
+1. 一次只处理一个主要任务。
+2. 开始编码前，先读取 `project/CURRENT.md`。
+3. 只有在需要了解产品、架构或长期计划时，再读取其他文档。
+4. 不擅自增加需求、不擅自扩大范围、不擅自替换技术栈。
+5. 每次修改尽量小，避免无关重构。
+6. 未经验证，不得宣称任务已经完成。
+7. 不提交密码、密钥、Token、私钥或生产环境配置。
 
-1. Current explicit user instruction
-2. This `AGENTS.md`
-3. `project/CURRENT.md`
-4. `project/TASKS.md`
-5. Relevant files under `docs/`
-6. Existing verified behavior
+## 二、开始开发前
 
-Record unresolved conflicts in `project/ISSUES.md`.
+按顺序执行：
 
-## Scope control
+1. 阅读 `project/CURRENT.md`
+2. 查看相关代码
+3. 查看 Git 状态
+4. 确认当前任务、范围和验收标准
+5. 说明准备修改的内容
+6. 再开始编码
 
-- Only one primary task may be `IN_PROGRESS`.
-- Do not implement unapproved features.
-- Do not change the selected technology stack without an ADR and explicit approval.
-- Do not perform unrelated refactoring, upgrades, renames, or formatting.
-- Prefer the smallest runnable vertical slice.
+如果 `CURRENT.md` 为空、过期或与代码明显不一致，先更新状态，不直接开发。
 
-## Start gate
+## 三、开发过程中
 
-Before coding, read the current task, its acceptance criteria, related documents, related code, git status, and unresolved issues. State included and excluded scope plus verification commands.
+必须遵守：
 
-## Definition of done
+- 只完成当前任务
+- 不顺手增加新功能
+- 不顺手修改无关模块
+- 不因为“更优雅”而大规模重构
+- 新增依赖前先说明原因
+- 修改数据库前先同步技术文档
+- 修改接口时同步 OpenAPI、Swagger 或接口注释
 
-A task is `DONE` only when applicable acceptance criteria pass, tests/builds have run, documentation is synchronized, and evidence is recorded. If verification cannot run, keep the task `IN_PROGRESS`, `BLOCKED`, or `REVIEW`.
+发现不属于当前任务的问题时：
 
-## Security
+- 记录到 `PROJECT.md` 的任务池或已知问题
+- 不自动处理
 
-Never commit secrets, passwords, tokens, production connection strings, or private keys. Use environment variables and maintain `.env.example`.
+## 四、完成标准
 
-## Database
+只有同时满足以下条件，任务才可以标记为完成：
 
-Use versioned migrations. Keep schema documentation synchronized. Define constraints and indexes deliberately. Never repair ordinary development problems by deleting production data.
+- 功能代码已经实现
+- 验收标准已经满足
+- 相关测试通过
+- 构建通过
+- 必要文档已更新
+- 没有提交敏感信息
+- 未完成内容已明确记录
 
-## API
+无法运行测试或构建时，必须说明原因，任务保持为：
 
-Document authentication, authorization, request, response, error codes, and idempotency. Do not silently break contracts.
+- `进行中`
+- `待验证`
+- `阻塞`
 
-## Testing
+不得标记为 `已完成`。
 
-Do not delete, disable, or weaken tests to obtain a passing build. Report exact commands, failures, and unverified items.
+## 五、结束开发时
 
-## Daily close
+每次结束工作都必须：
 
-Stop feature work, review the diff, run checks, update `CURRENT.md`, `TASKS.md`, `DAILY.md`, `CHANGELOG.md`, and `ISSUES.md`, then state one next action without starting it.
+1. 检查本次修改
+2. 运行测试、构建或必要检查
+3. 更新 `/CURRENT.md`
+4. 必要时更新 `PROJECT.md`
+5. 记录阻塞、风险和未完成内容
+6. 给出唯一的下一步任务
+7. 不自动开始下一任务
+
+## 六、文档维护规则
+
+
+- 技术架构变化：更新 `TECH.md`
+- 长期任务变化：更新 `PROJECT.md`
+- 当前工作变化：更新 `CURRENT.md`
+
+
+## 七、优先级
+
+出现冲突时，按以下优先级执行：
+
+1. 用户当前明确要求
+2. `AGENTS.md`
+3. `CURRENT.md`
+4. `PROJECT.md`
+5. 现有代码

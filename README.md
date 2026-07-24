@@ -1,94 +1,58 @@
-# Codex Project Lifecycle Skill
+# Codex Project Manager Skill
 
-[中文说明](README.zh-CN.md)
+一个轻量的软件项目管理 Skill，适用于使用 Codex、Claude Code、Cursor 等 AI 编程工具开发前后端项目。
 
-A reusable Codex skill and project-governance template for taking a website from product discovery to production without losing scope, progress visibility, or verification discipline.
-
-![Project structure](assets/project-structure.png)
-
-## What it solves
-
-Long-running AI-assisted projects often fail in predictable ways: too many partially completed features, undocumented architecture changes, stale API/database documents, unverified “done” claims, and no clear next task. This repository turns project management into files and executable checks that Codex can read on every session.
-
-## Included
-
-- `SKILL.md`: reusable lifecycle workflow for Codex
-- `templates/AGENTS.md`: project-level rules
-- `templates/docs/`: product, requirements, architecture, database, API, UI, deployment, testing, security, and ADR templates
-- `templates/project/`: roadmap, task board, current task, daily log, issues, changelog, and release checklist
-- `scripts/init_project.py`: initialize governance files in a project
-- `scripts/check_project_state.py`: detect missing files and inconsistent task state
-- `scripts/calculate_progress.py`: calculate weighted MVP progress
-- `examples/`: example task and current-task documents
-- GitHub Actions validation and automated tests
-
-## Quick start
-
-```bash
-git clone https://github.com/<your-user>/codex-project-lifecycle-skill.git
-cd codex-project-lifecycle-skill
-python scripts/init_project.py /path/to/your-project
-```
-
-Existing files are preserved by default. Use `--force` only when you intentionally want to replace generated governance files.
-
-```bash
-python scripts/init_project.py /path/to/your-project --force
-```
-
-Then ask Codex:
+它只使用五个 Markdown 文件：
 
 ```text
-Use the codex-project-lifecycle-manager skill.
-Read AGENTS.md, project/CURRENT.md, project/TASKS.md, and relevant docs.
-Work only on the single current task. Run verification before changing its status.
-Update project state files when finished. Do not start the next task.
+AGENTS.md
+CURRENT.md
+PROJECT.md
+README.md
+TECH.md
 ```
 
-## Daily workflow
+## 文件作用
 
-Start the day:
+- `AGENTS.md`：约束 AI 如何开发
+- `CURRENT.md`：保存当前唯一任务
+- `PROJECT.md`：维护前后端功能列表和完成情况
+- `README.md`：介绍项目
+- `TECH.md`：记录技术方案
+
+## 安装
+
+将整个目录复制到 Codex 的 Skills 目录，并确保目录中存在：
 
 ```text
-Use the codex-project-lifecycle-manager skill in DAILY_START mode.
-Check project health, define today's one main objective, update CURRENT.md and DAILY.md, and do not code yet.
+codex-project-manager/
+├─ SKILL.md
+└─ templates/
 ```
 
-End the day:
+## 使用示例
+
+### 初始化项目
 
 ```text
-Use the codex-project-lifecycle-manager skill in DAILY_CLOSE mode.
-Stop new feature work, review the diff, run tests/build, update all project status files, calculate weighted progress, and name tomorrow's first action.
+使用 codex-project-manager skill 初始化当前项目。
+根据我的需求填写五个模板文件，先完成设计，不要直接生成全部代码。
 ```
 
-## Validation
-
-```bash
-python -m unittest discover -s tests -v
-python scripts/check_project_state.py examples/sample-project
-python scripts/calculate_progress.py examples/media-sharing-website/example-tasks.md
-```
-
-The state checker exits non-zero for hard errors such as multiple `IN_PROGRESS` tasks, missing required files, a mismatched `CURRENT.md`, or an `XL` task.
-
-## Task table format
-
-`TASKS.md` uses a Markdown table with these columns:
+### 继续开发
 
 ```text
-ID | Task | Milestone | Priority | Status | Size | Scope | Dependencies | Acceptance evidence
+使用 codex-project-manager skill。
+读取 AGENTS.md、CURRENT.md 和 PROJECT.md，只完成当前任务。
 ```
 
-Allowed statuses: `BACKLOG`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`, `CANCELLED`.
+### 开发收尾
 
-Allowed sizes: `XS`, `S`, `M`, `L`. `XL` must be split.
+```text
+使用 codex-project-manager skill 完成本次工作收尾。
+运行测试和构建，更新 PROJECT.md 与 CURRENT.md，不开始下一任务。
+```
 
-## Installation as a Codex skill
+## 模板来源
 
-Copy or symlink this repository into the skills location used by your Codex environment, or copy the `SKILL.md`, `scripts/`, `references/`, and `templates/` directories into a dedicated skill directory named `codex-project-lifecycle-manager`.
-
-Keep project-specific constraints in the target repository's `AGENTS.md`; keep reusable workflow guidance in the skill.
-
-## License
-
-MIT
+`templates/` 中的五个文件保持用户确认后的原始内容。

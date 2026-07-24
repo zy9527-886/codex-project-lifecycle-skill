@@ -1,175 +1,113 @@
 ---
-name: codex-project-lifecycle-manager
-description: Use when starting, planning, implementing, reviewing, stabilizing, or releasing a software project that needs explicit scope control, milestone tracking, task acceptance criteria, daily progress visibility, and anti-stall safeguards.
+name: codex-project-manager
+description: Use when starting, continuing, reviewing, or finishing a software project whose work is managed through AGENTS.md, CURRENT.md, PROJECT.md, README.md, and TECH.md.
 ---
 
-# Codex Project Lifecycle Manager
+# Codex 项目管理
 
-## Overview
+## 目标
 
-Manage a software project as a sequence of small, verifiable vertical slices. Keep requirements, architecture, implementation, tests, deployment, and progress records synchronized.
+使用五个轻量文档管理软件项目，让开发过程始终明确：
 
-Core rule: **one active primary task, one measurable acceptance gate, one recorded result.**
+- 项目要做什么
+- 前后端有哪些功能
+- 每项功能完成到什么程度
+- 当前只做哪一个任务
+- 使用什么技术方案和开发约束
 
-## Required Repository Structure
+## 模板文件
 
-Use the templates shipped with this skill to create:
+初始化项目时，将 `templates/` 中的文件复制到项目根目录：
 
 ```text
-your-project/
+项目根目录/
 ├─ AGENTS.md
+├─ CURRENT.md
+├─ PROJECT.md
 ├─ README.md
-├─ docs/
-│  ├─ 01-product.md
-│  ├─ 02-requirements.md
-│  ├─ 03-architecture.md
-│  ├─ 04-database.md
-│  ├─ 05-api.md
-│  ├─ 06-ui.md
-│  ├─ 07-deployment.md
-│  ├─ 08-testing.md
-│  ├─ 09-security.md
-│  └─ decisions/ADR-000-template.md
-├─ project/
-│  ├─ ROADMAP.md
-│  ├─ TASKS.md
-│  ├─ CURRENT.md
-│  ├─ CHANGELOG.md
-│  ├─ ISSUES.md
-│  ├─ DAILY.md
-│  └─ RELEASE-CHECKLIST.md
-├─ frontend/
-├─ backend/
-├─ deploy/
-└─ scripts/
+└─ TECH.md
 ```
 
-Initialize it with:
+保留模板结构，根据具体项目填写内容。
 
-```bash
-python scripts/init_project.py /path/to/your-project
-```
+## 文档职责
 
-## Operating Modes
+| 文件 | 职责 |
+|---|---|
+| `AGENTS.md` | Codex 的开发规则、完成标准和文档维护要求 |
+| `CURRENT.md` | 当前唯一任务、范围、验收标准、阻塞和下一步 |
+| `PROJECT.md` | 项目概况、前后端功能列表、完成状态和已知问题 |
+| `README.md` | 面向开发者和使用者的项目简介 |
+| `TECH.md` | 技术选型、架构、数据库、接口、安全、测试和部署 |
 
-Choose exactly one mode before acting:
+## 初始化项目
 
-| Mode | Use when | Main output |
-|---|---|---|
-| `INIT` | A repository lacks governance files | Initialize templates |
-| `DISCOVERY` | Product purpose or users are unclear | Product scope and non-goals |
-| `DESIGN` | Architecture, data, API, UI, or deployment needs definition | Design documents and ADRs |
-| `PLAN` | Work must be decomposed | Roadmap, tasks, dependencies, acceptance criteria |
-| `IMPLEMENT` | One ready task should be completed | Minimal code change plus tests |
-| `REVIEW` | A task claims completion | Diff review and acceptance evidence |
-| `STABILIZE` | Build, tests, migrations, or core flow are broken | Recovery tasks only |
-| `DAILY_START` | Beginning a work session | Today's single main objective |
-| `DAILY_CLOSE` | Ending a work session | Verified status and next first action |
-| `RELEASE` | Preparing production deployment | Completed release gate |
+创建新项目时：
 
-## Instruction Priority
+1. 复制五个模板文件到项目根目录。
+2. 填写 `README.md` 的项目简介。
+3. 填写 `PROJECT.md` 的项目概况、用户角色和前后端功能列表。
+4. 填写 `TECH.md` 的实际技术方案。
+5. 在 `CURRENT.md` 中设置第一个任务。
+6. 开始编码前再次读取 `AGENTS.md`。
 
-1. Current explicit user instruction
-2. Root `AGENTS.md`
-3. Nearest directory-specific `AGENTS.md`
-4. `project/CURRENT.md`
-5. `project/TASKS.md`
-6. Relevant files under `docs/`
-7. Existing verified behavior
-8. Minimal reasonable assumption
+不得在需求尚未明确时一次性生成整个项目。
 
-Never silently resolve conflicts. Record unresolved conflicts in `project/ISSUES.md`.
+## 开始工作
 
-## Start-of-Task Gate
+每次开发前：
 
-Before implementation:
+1. 阅读 `AGENTS.md`。
+2. 阅读 `CURRENT.md`。
+3. 在 `PROJECT.md` 中确认对应功能及状态。
+4. 查看相关代码和 Git 状态。
+5. 明确本次目标、范围、验收标准和验证命令。
+6. 只执行当前任务。
 
-1. Read `AGENTS.md`, `CURRENT.md`, the matching task, relevant docs, current code, git status, and open issues.
-2. Confirm dependencies and testable acceptance criteria.
-3. State objective, included scope, excluded scope, likely files, risks, and verification commands.
-4. Refuse to start an `XL` task; split it first.
+需要技术背景时再读取 `TECH.md`，不要无意义地重复读取所有文档。
 
-## Implementation Rules
+## 开发过程
 
-- Keep only one primary task `IN_PROGRESS`.
-- Prefer vertical slices: database → backend → tests → frontend → integration.
-- Make the smallest coherent change.
-- Do not add speculative infrastructure or post-MVP features.
-- Do not perform unrelated refactors, upgrades, renames, or formatting.
-- Never hide unfinished behavior behind mock production data or fake success responses.
-- Never delete/disable tests to obtain a green build.
-- Never commit secrets.
-- Create a separate issue/task for unrelated problems.
+必须遵守模板中的规则，尤其是：
 
-## Definition of Done
+- 一次只做一个主要任务
+- 不擅自扩大范围
+- 不顺手开发无关功能
+- 不无故替换技术栈
+- 不进行无关的大规模重构
+- 数据库、接口或技术方案变化时同步 `TECH.md`
+- 新功能和无关问题先记录到 `PROJECT.md`
 
-A task is `DONE` only when all applicable acceptance criteria are met and evidence is recorded.
+## 完成任务
 
-Minimum evidence:
+任务只有在实现、验收、测试、构建和文档更新均完成后，才能标记为“已完成”。
 
-- exact verification commands executed
-- build/test results
-- changed files
-- documentation updates
-- unresolved or unverified items
+结束时：
 
-If verification cannot run, keep the task `IN_PROGRESS`, `BLOCKED`, or `REVIEW`.
+1. 运行相关测试和构建。
+2. 更新 `PROJECT.md` 中对应功能的状态。
+3. 更新 `CURRENT.md`。
+4. 记录阻塞、风险和未完成内容。
+5. 指定唯一的下一步任务。
+6. 不自动开始下一任务。
 
-## Project Health
+如果无法验证，状态应保持为“进行中”“待验证”或“阻塞”。
 
-- `GREEN`: build passes, core flows work, one active task, no P0 issue.
-- `YELLOW`: noncritical failures, stale docs, blockers, scope growth, or excessive review queue.
-- `RED`: build/core flow broken, inconsistent migrations, exposed secrets, disabled tests, or multiple half-built major tasks.
+## 状态约定
 
-When `RED`, switch to `STABILIZE` and stop feature development.
+统一使用：
 
-## Daily Start
+- 未开始
+- 进行中
+- 待验证
+- 已完成
+- 阻塞
+- 暂不实现
 
-1. Read latest daily entry and current task.
-2. Check git status, dependencies, blockers, and baseline health.
-3. Select one main objective and at most two secondary objectives.
-4. Record today's non-goals and verification commands.
-5. Set the first concrete action.
+任何时候只允许一个功能处于“进行中”。
 
-## Daily Close
+## 使用模板的原则
 
-1. Stop adding functionality.
-2. Review diff and changed files.
-3. Run relevant tests, build/type checks, and secret checks.
-4. Update `CURRENT.md`, `TASKS.md`, `DAILY.md`, `CHANGELOG.md`, and `ISSUES.md`.
-5. Recalculate progress using task weights.
-6. Name exactly one first action for the next session.
+模板是项目工作的基线，不要为了形式增加更多管理文档。
 
-## Progress Calculation
-
-Use weights: `XS=1`, `S=2`, `M=3`, `L=5`. `XL` is invalid.
-
-Only `DONE` MVP tasks count:
-
-```text
-progress = DONE MVP weight / total MVP weight × 100
-```
-
-Run:
-
-```bash
-python scripts/calculate_progress.py /path/to/project/project/TASKS.md
-python scripts/check_project_state.py /path/to/project
-```
-
-## Release Gate
-
-Do not declare release complete until product flow, build, tests, authorization, migrations, backups, secrets, HTTPS, health checks, logs, smoke tests, and rollback steps pass the project checklist.
-
-## Completion Report
-
-End every managed task with:
-
-- task ID, title, resulting status
-- completed capabilities and changed files
-- commands and results
-- risks, blockers, and unverified items
-- project health and weighted progress
-- exactly one recommended next primary task
-
-Do not begin the next task without instruction.
+只有在项目确实需要时，才增加数据库详细设计、OpenAPI 文件、部署手册或决策记录。
